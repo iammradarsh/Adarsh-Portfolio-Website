@@ -1006,6 +1006,14 @@ body.cd {
   margin: -6% 0 0 auto;
 }
 
+/* a long page shown in a window that scrolls on its own */
+.cd-shot__scroll {
+  max-height: min(78vh, 720px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
 /* ---------- screen map (screens listed by flow) ---------- */
 .cd-flows {
   display: grid;
