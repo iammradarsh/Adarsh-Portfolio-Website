@@ -64,34 +64,145 @@ function animateScrollElements() {
     stagger: 0.2,
     ease: "power3.out",
   });
+}
 
-  // Entrance animation for Case Studies featured card
-  gsap.to(".cs-featured-card", {
-    scrollTrigger: {
-      trigger: ".cs-featured-card",
-      scroller: "#main",
-      start: "top 80%",
-      toggleActions: "play none none none",
-    },
-    y: 0,
-    opacity: 1,
-    duration: 1.2,
-    ease: "power3.out",
-  });
+/* ---------- Case Studies: stacking cards ----------
+   Each card pins a little lower than the one before it and the next card
+   slides up over it. With native scrolling CSS position:sticky does the
+   pinning. Under Locomotive's smooth scroll the whole of #main is moved with
+   a transform, which breaks sticky, so here each card is pushed down by
+   exactly the distance it has scrolled past its pin line. All cards release
+   together once the last one has landed.
 
-  // Entrance animation for Case Studies grid cards
-  gsap.to(".cs-grid .cs-card", {
-    scrollTrigger: {
-      trigger: ".cs-grid",
-      scroller: "#main",
-      start: "top 80%",
-      toggleActions: "play none none none",
-    },
-    y: 0,
-    opacity: 1,
-    duration: 1.2,
-    stagger: 0.15,
-    ease: "power3.out",
+   A card taller than the room under its pin line gets a higher pin line
+   (negative if need be), so its bottom and its button stay reachable while
+   it is pinned, instead of the stack giving up on pinning altogether.
+
+   Every frame also writes --cover on each card (how many later cards sit on
+   it, 0..3) and the CSS turns that into the shrink + dim. */
+function caseStudyStack() {
+  var stack = document.querySelector(".csx-stack");
+  if (!stack) return;
+  var cards = Array.prototype.slice.call(stack.querySelectorAll(".csx-card"));
+  if (!cards.length) return;
+
+  var html = document.documentElement;
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var tops = [];
+  var heights = [];
+  var pins = [];
+  var queued = false;
+
+  function measure() {
+    var cs = getComputedStyle(stack);
+    var top = parseFloat(cs.getPropertyValue("--csx-top")) || 0;
+    var peek = parseFloat(cs.getPropertyValue("--csx-peek")) || 0;
+    var room = window.innerHeight;
+
+    tops = cards.map(function (c) { return c.offsetTop; });
+    heights = cards.map(function (c) { return c.offsetHeight; });
+    pins = cards.map(function (c, i) {
+      return Math.min(top + i * peek, room - heights[i] - 16);
+    });
+    // the same pin lines drive CSS sticky when Locomotive is not smoothing
+    cards.forEach(function (c, i) { c.style.top = pins[i] + "px"; });
+  }
+
+  function paint() {
+    queued = false;
+    var smooth = html.classList.contains("has-scroll-smooth");
+    var last = cards.length - 1;
+    var seen = [];
+
+    if (smooth) {
+      // natural (unpinned) top of each card in the viewport
+      var base = stack.getBoundingClientRect().top;
+      var shift = Math.min(0, base + tops[last] - pins[last]);
+      cards.forEach(function (card, i) {
+        var natural = base + tops[i];
+        var shown = Math.max(natural, pins[i] + shift);
+        seen.push(shown);
+        card.style.transform = "translate3d(0," + (shown - natural).toFixed(2) + "px,0)";
+      });
+    } else {
+      cards.forEach(function (card) {
+        if (card.style.transform) card.style.transform = "";
+        seen.push(card.getBoundingClientRect().top);
+      });
+    }
+
+    if (still) return;
+    for (var i = 0; i < cards.length; i++) {
+      var cover = 0;
+      for (var j = i + 1; j < cards.length; j++) {
+        var p = 1 - (seen[j] - pins[j]) / heights[j];
+        cover += Math.max(0, Math.min(1, p));
+      }
+      cards[i].style.setProperty("--cover", Math.min(cover, 3).toFixed(3));
+    }
+  }
+
+  function queue() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(paint);
+  }
+
+  function refresh() {
+    measure();
+    paint();
+  }
+
+  refresh();
+
+  // Locomotive emits "scroll" every frame of its eased scroll; painting
+  // straight away keeps the cards in step with the #main transform
+  if (scrollInstance) scrollInstance.on("scroll", paint);
+  // capture also catches the body's own scroll: on phones the stylesheet
+  // makes <body> the scroller, and its scroll events never reach window
+  document.addEventListener("scroll", queue, { passive: true, capture: true });
+  window.addEventListener("resize", refresh);
+  window.addEventListener("load", refresh);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
+  if (window.ResizeObserver) new ResizeObserver(refresh).observe(stack);
+}
+
+/* ---------- Case Studies: draggable tile strips ----------
+   Touch keeps its native swipe. With a mouse the strip can be dragged
+   sideways; a drag that moved more than a few pixels does not count as a
+   click on a tile. */
+function caseStudyStrips() {
+  document.querySelectorAll(".csx-card__strip").forEach(function (strip) {
+    var startX = 0;
+    var startLeft = 0;
+    var down = false;
+    var moved = false;
+
+    strip.addEventListener("pointerdown", function (e) {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      down = true;
+      moved = false;
+      startX = e.clientX;
+      startLeft = strip.scrollLeft;
+    });
+
+    window.addEventListener("pointermove", function (e) {
+      if (!down) return;
+      var dx = e.clientX - startX;
+      if (!moved && Math.abs(dx) > 4) {
+        moved = true;
+        strip.classList.add("is-dragging");
+      }
+      if (moved) strip.scrollLeft = startLeft - dx;
+    });
+
+    window.addEventListener("pointerup", function () {
+      if (!down) return;
+      down = false;
+      strip.classList.remove("is-dragging");
+    });
+
+    strip.addEventListener("dragstart", function (e) { e.preventDefault(); });
   });
 }
 
@@ -139,51 +250,114 @@ function valuesSetters() {
   });
 }
 
+/* Intro loader. It used to hold every visit for about 6 seconds before the
+   page could be used; it now plays the same sequence in about 3.5 seconds on
+   every load. Only visitors whose system asks for reduced motion skip it. */
 function loaderAnimation() {
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function done() {
+    animateHomepage();
+    // Update locomotive scroll calculation once loader leaves
+    if (typeof scrollInstance !== "undefined" && scrollInstance) {
+      setTimeout(() => {
+        scrollInstance.update();
+      }, 200);
+    }
+  }
+
+  // once both curtains are off screen, take them out of rendering
+  function hideCurtains() {
+    gsap.set("#loader, #loader-green", { display: "none" });
+  }
+
+  if (still) {
+    hideCurtains();
+    done();
+    return;
+  }
+
+  // GSAP would read the CSS translateY(100%) as a fixed pixel offset; set the
+  // start in percent so the curtain moves by exactly one screen at any size
+  gsap.set("#loader-green", { y: 0, yPercent: 100 });
+
   var tl = gsap.timeline();
 
   tl.from("#loader .child span", {
     x: 100,
-    duration: 2,
-    stagger: 0.1,
-    // delay:1,
+    duration: 1.1,
+    stagger: 0.08,
     opacity: 0.4,
     ease: Circ.easeOut,
   })
     .to("#loader .parent .child", {
       y: "-100%",
-      duration: 1,
-      delay: 1,
+      duration: 0.6,
+      delay: 0.35,
       ease: Circ.easeOut,
     })
+    // the black curtain slides up and away...
     .to("#loader", {
-      height: 0,
-      duration: 2,
-      ease: Expo.easeInOut,
+      yPercent: -100,
+      duration: 1.1,
+      ease: "expo.inOut",
     })
+    // ...with the green one rising just under its edge. It starts a hair
+    // earlier and sits on a lower layer, so it stays tucked behind the black
+    // edge and the page never shows through between the two
     .to("#loader-green", {
-      height: "99%",
-      top: 0,
-      duration: 2,
-      delay: -2,
-      ease: Expo.easeInOut,
-    })
+      yPercent: 0,
+      duration: 1.1,
+      ease: "expo.inOut",
+    }, "<-0.04")
+    // the green carries on up and out at an easy pace, revealing the hero
     .to("#loader-green", {
-      height: "0%",
-      top: "-100%",
-      duration: 0.4,
-      delay: -0.4,
-      ease: Expo.easeIn,
-      onComplete: function () {
-        animateHomepage();
-        // Update locomotive scroll calculation once loader leaves
-        if (typeof scrollInstance !== "undefined" && scrollInstance) {
-          setTimeout(() => {
-            scrollInstance.update();
-          }, 200);
-        }
-      },
+      yPercent: -100,
+      duration: 0.9,
+      ease: "power3.inOut",
+    }, "-=0.15")
+    // the hero starts building as the green begins to lift
+    .add(done, "<0.2")
+    .add(hideCurtains);
+}
+
+/* The Feat Items hover previews (animated WebP, about 5 MB together) only
+   matter once someone can hover a project, so they start loading when
+   Feat Items comes within a screen or so of the viewport, not on page open. */
+function loadHoverPreviews() {
+  var imgs = document.querySelectorAll("#cursor img[data-src]");
+  var work = document.querySelector("#work");
+  if (!imgs.length) return;
+
+  function load() {
+    imgs.forEach(function (img) {
+      img.src = img.getAttribute("data-src");
+      img.removeAttribute("data-src");
     });
+  }
+
+  if (!work || !("IntersectionObserver" in window)) return load();
+  var io = new IntersectionObserver(function (entries) {
+    if (entries.some(function (e) { return e.isIntersecting; })) {
+      io.disconnect();
+      load();
+    }
+  }, { rootMargin: "1200px 0px" });
+  io.observe(work);
+}
+
+/* Lazy images arrive after Locomotive has measured the page; when one
+   changes the page height, Locomotive must measure again or the end of the
+   page cannot be scrolled to. One update per burst of loads is enough. */
+function refreshScrollOnImageLoad() {
+  var timer = 0;
+  document.addEventListener("load", function (e) {
+    if (!e.target || e.target.tagName !== "IMG") return;
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      if (scrollInstance) scrollInstance.update();
+    }, 150);
+  }, true);
 }
 
 function updateIndiaTime() {
@@ -216,34 +390,38 @@ function animateSvg() {
   gsap.to("#Visual>g>g>path, #Visual>g>g>polyline", {
     strokeDashoffset: 0,
     // strokeDasharray:0.000001,
-    duration: 1,
+    duration: 0.9,
     ease: Expo.easeInOut,
   });
 }
-
+/* Hero entrance at a medium pace: about 2.5s in all (it was about 4.5s).
+   Same moves and easing; each step is shorter and starts a little before
+   the previous one ends, so the hero builds as one motion. */
 function animateHomepage() {
   var tl = gsap.timeline();
 
   tl.to("#nav a", {
     y: 0,
     opacity: 1,
-    stagger: 0.05,
+    duration: 0.6,
+    stagger: 0.04,
     ease: Expo.easeInOut,
   })
     .to("#home  .parent .child ", {
       y: 0,
       // opacity: 1,
-      stagger: 0.1,
-      duration: 2,
+      stagger: 0.07,
+      duration: 1.2,
       ease: Expo.easeInOut,
-    })
+    }, "-=0.25")
     .to("#home  .row img ", {
       opacity: 1,
+      duration: 0.4,
       ease: Expo.easeInOut,
       onComplete: function () {
         animateSvg();
       },
-    });
+    }, "-=0.3");
 }
 
 function cardHover() {
@@ -315,6 +493,10 @@ valuesSetters();
 loaderAnimation();
 cardHover();
 locoIntialize();
+caseStudyStack();
+caseStudyStrips();
+loadHoverPreviews();
+refreshScrollOnImageLoad();
 
 // Mobile drawer nav (markup is hidden above 768px by CSS)
 function mobileDrawer() {

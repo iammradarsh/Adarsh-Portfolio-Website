@@ -45,10 +45,10 @@
                 <span class="drawer-label">Menu</span>
                 <nav class="drawer-links">
                     <a href="#home">Home</a>
+                    <a href="#case-studies-section">Case Studies</a>
                     <a href="#work">Feat Items</a>
                     <a href="#page2">UX Projects</a>
                     <a href="#journey">My Journey</a>
-                    <a href="#case-studies-section">Case Studies</a>
                     <a href="./Resume/Adarsh_Gachha_Resume.pdf" download="Adarsh_Gachha_Resume">Resume</a>
                 </nav>
                 <div class="drawer-foot">
@@ -242,6 +242,295 @@
                 </div>
             </div>
 
+            <!-- ==========================================
+                 CASE STUDIES SECTION (STACKING CARDS)
+                 Each card pins near the top of the screen and the next one
+                 slides up over it. script.js (caseStudyStack) does the pinning
+                 and writes --cover on every card, which the CSS turns into the
+                 shrink + dim of the cards underneath. Each card wears its
+                 project's brand colours: --card, --card-deep (the dark end of
+                 the gradient) and --card-tint (light tone for text on it).
+                 ========================================== -->
+            <section id="case-studies-section" aria-labelledby="csx-title">
+                <div class="csx-head">
+                    <div class="csx-badge"><b>#</b>OurWork</div>
+                    <h2 class="csx-title" id="csx-title">Case <em>Studies</em></h2>
+                    <p class="csx-lede">Apps and platforms I have designed end to end, from research and wireframes to
+                        the final screens.</p>
+                </div>
+
+                <div class="csx-stack">
+
+                    <!-- 01 Private Jet -->
+                    <article class="csx-card"
+                        style="--i: 0; --card: #4d7594; --card-deep: #051c34; --card-tint: #bcd2e4; --card-bg: url('PrivateJet-bg.webp')"
+                        aria-label="1 of 5: Private Jet">
+                        <div class="csx-card__inner">
+                            <div class="csx-card__top">
+                                <h3 class="csx-card__title">Private Jet. <span>IoT Platform for Aircraft Systems.</span></h3>
+                                <span class="csx-card__logo" aria-hidden="true"><i class="ri-plane-fill"></i>Private Jet</span>
+                            </div>
+                            <p class="csx-card__desc">A comprehensive IoT platform designed to monitor, configure, and manage aircraft systems in real-time, enabling aviation operators to manage their fleet more efficiently and safely.</p>
+                            <ul class="csx-card__chips" aria-label="Discipline and sector"><li>UI/UX Design</li><li>Aviation</li><li>IoT</li></ul>
+
+                            <div class="csx-card__bottom">
+                                <div class="csx-card__aside">
+                                    <p class="csx-card__label">What I designed</p>
+                                    <ul class="csx-card__facts">
+                                        <li>Live aircraft system monitoring</li>
+                                        <li>System setup and configuration</li>
+                                        <li>Fleet management for operators</li>
+                                    </ul>
+                                    <div class="csx-card__actions">
+                                        <a class="csx-pill" href="https://www.figma.com/design/X5AEjxyUJMuYZGTUA0ZDNg/Private-Jet-Case-Study?node-id=2166-47&amp;t=negKCMyLnC4hGyIs-1" target="_blank"
+                                            aria-label="View Case Study: Private Jet">
+                                            <span class="csx-pill__label">View Case Study</span>
+                                            <span class="csx-pill__circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="13 6 19 12 13 18"></polyline></svg></span>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <div class="csx-card__gallery">
+                                    <div class="csx-card__strip">
+                                        <span class="csx-tile"><img width="1400" height="1050" decoding="async" src="PrivateJet.webp" alt="Private Jet project workspace on a laptop" loading="lazy"></span>
+                                        <span class="csx-tile"><img width="1400" height="1050" decoding="async" src="PrivateJet.webp" alt="" loading="lazy" style="--z: 1.9; object-position: 52% 44%"></span>
+                                        <span class="csx-tile csx-tile--brand">
+                                            <span class="csx-tile__kicker">Private Jet</span>
+                                            <span class="csx-tile__head">Monitor. Configure. Manage.</span>
+                                            <span class="csx-tile__text">Aircraft systems in real time</span>
+                                        </span>
+                                        <span class="csx-tile csx-tile--stat">
+                                            <span class="csx-tile__kicker">Private Jet</span>
+                                            <span class="csx-tile__num">IoT</span>
+                                            <span class="csx-tile__text">Aircraft systems managed from one platform</span>
+                                        </span>
+                                        <span class="csx-tile csx-tile--kit">
+                                            <span class="csx-tile__kicker">Private Jet UI kit</span>
+                                            <span class="csx-tile__aa">Aa</span>
+                                            <span class="csx-tile__swatches"><i></i><i></i><i></i><i></i></span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 02 Rise Pathway -->
+                    <article class="csx-card"
+                        style="--i: 1; --card: #1597c9; --card-deep: #052a3d; --card-tint: #a9ecff; --card-bg: url('img1-bg.webp')"
+                        aria-label="2 of 5: Rise Pathway">
+                        <div class="csx-card__inner">
+                            <div class="csx-card__top">
+                                <h3 class="csx-card__title">Rise Pathway. <span>Mood Tracking for a Healthier Routine.</span></h3>
+                                <span class="csx-card__logo" aria-hidden="true"><i class="ri-emotion-happy-fill"></i>Rise Pathway</span>
+                            </div>
+                            <p class="csx-card__desc">A mood-driven platform that captures daily emotions, analyzes patterns over time, and provides personalized suggestions, challenges, and insights to help users build a healthier mental routine.</p>
+                            <ul class="csx-card__chips" aria-label="Discipline and sector"><li>UI/UX Design</li><li>Mental Health</li><li>Mobile App</li></ul>
+
+                            <div class="csx-card__bottom">
+                                <div class="csx-card__aside">
+                                    <p class="csx-card__label">What I designed</p>
+                                    <ul class="csx-card__facts">
+                                        <li>Daily mood check-ins</li>
+                                        <li>Patterns and insights over time</li>
+                                        <li>Personal suggestions and challenges</li>
+                                    </ul>
+                                    <div class="csx-card__actions">
+                                        <a class="csx-pill" href="https://www.figma.com/design/4GOLn03pFINRmiteIADeZi/Rise-pathway?node-id=0-1&amp;t=6y7PmmWknEmADlgu-1" target="_blank"
+                                            aria-label="View Case Study: Rise Pathway">
+                                            <span class="csx-pill__label">View Case Study</span>
+                                            <span class="csx-pill__circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="13 6 19 12 13 18"></polyline></svg></span>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <div class="csx-card__gallery">
+                                    <div class="csx-card__strip">
+                                        <span class="csx-tile"><img width="1400" height="933" decoding="async" src="img1.webp" alt="Rise Pathway app screens" loading="lazy"></span>
+                                        <span class="csx-tile"><img width="1400" height="933" decoding="async" src="img1.webp" alt="" loading="lazy" style="--z: 2; object-position: 50% 46%"></span>
+                                        <span class="csx-tile csx-tile--brand">
+                                            <span class="csx-tile__kicker">Rise Pathway</span>
+                                            <span class="csx-tile__head">Track your mood, daily</span>
+                                            <span class="csx-tile__text">Patterns, suggestions and challenges</span>
+                                        </span>
+                                        <span class="csx-tile csx-tile--stat">
+                                            <span class="csx-tile__kicker">Rise Pathway</span>
+                                            <span class="csx-tile__num">30+</span>
+                                            <span class="csx-tile__text">Screens designed in 15 weeks</span>
+                                        </span>
+                                        <span class="csx-tile csx-tile--kit">
+                                            <span class="csx-tile__kicker">Rise Pathway UI kit</span>
+                                            <span class="csx-tile__aa">Aa</span>
+                                            <span class="csx-tile__swatches"><i></i><i></i><i></i><i></i></span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 03 VR Physio -->
+                    <article class="csx-card"
+                        style="--i: 2; --card: #7f9c12; --card-deep: #141b05; --card-tint: #e2f57f; --card-bg: url('VRphysio-bg.webp')"
+                        aria-label="3 of 5: VR Physio">
+                        <div class="csx-card__inner">
+                            <div class="csx-card__top">
+                                <h3 class="csx-card__title">VR Physio. <span>Physiotherapy &amp; Clinic Management App.</span></h3>
+                                <span class="csx-card__logo" aria-hidden="true"><i class="ri-heart-pulse-fill"></i>VR Physio</span>
+                            </div>
+                            <p class="csx-card__desc">A healthcare and physiotherapy app that connects patients with physiotherapists, and gives healthcare organizations the tools to manage doctors, patients, appointments, and daily operations.</p>
+                            <ul class="csx-card__chips" aria-label="Discipline and sector"><li>UI/UX Design</li><li>Healthcare</li><li>Mobile App</li></ul>
+
+                            <div class="csx-card__bottom">
+                                <div class="csx-card__aside">
+                                    <p class="csx-card__label">What I designed</p>
+                                    <ul class="csx-card__facts">
+                                        <li>Onboarding and role selection</li>
+                                        <li>Doctor discovery and booking</li>
+                                        <li>Organization dashboards</li>
+                                    </ul>
+                                    <div class="csx-card__actions">
+                                        <a class="csx-pill" href="https://www.figma.com/design/PZF5FJuhjPW7Trli2JiBan/VR-Physio?node-id=0-1&amp;t=rV72IJrZGxLUCrdd-1" target="_blank"
+                                            aria-label="View Case Study: VR Physio">
+                                            <span class="csx-pill__label">View Case Study</span>
+                                            <span class="csx-pill__circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="13 6 19 12 13 18"></polyline></svg></span>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <div class="csx-card__gallery">
+                                    <div class="csx-card__strip">
+                                        <span class="csx-tile"><img width="1400" height="933" decoding="async" src="VRphysio.webp" alt="VR Physio role selection screen on a phone" loading="lazy"></span>
+                                        <span class="csx-tile"><img width="1400" height="933" decoding="async" src="VRphysio.webp" alt="" loading="lazy" style="--z: 2.3; object-position: 50% 42%"></span>
+                                        <span class="csx-tile csx-tile--brand">
+                                            <span class="csx-tile__kicker">VR Physio</span>
+                                            <span class="csx-tile__head">Choose your role</span>
+                                            <span class="csx-tile__text">Organization or standalone physiotherapist</span>
+                                        </span>
+                                        <span class="csx-tile csx-tile--stat">
+                                            <span class="csx-tile__kicker">VR Physio</span>
+                                            <span class="csx-tile__num">3</span>
+                                            <span class="csx-tile__text">Sides in one app: patients, physios and clinics</span>
+                                        </span>
+                                        <span class="csx-tile csx-tile--kit">
+                                            <span class="csx-tile__kicker">VR Physio UI kit</span>
+                                            <span class="csx-tile__aa">Aa</span>
+                                            <span class="csx-tile__swatches"><i></i><i></i><i></i><i></i></span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 04 WoofyCare -->
+                    <article class="csx-card"
+                        style="--i: 3; --card: #1e7fe8; --card-deep: #04224a; --card-tint: #b9dbff; --card-bg: url('img5-bg.webp')"
+                        aria-label="4 of 5: WoofyCare">
+                        <div class="csx-card__inner">
+                            <div class="csx-card__top">
+                                <h3 class="csx-card__title">WoofyCare. <span>Dog Walking, Made Simple.</span></h3>
+                                <span class="csx-card__logo" aria-hidden="true"><i class="ri-footprint-fill"></i>WoofyCare</span>
+                            </div>
+                            <p class="csx-card__desc">Connecting busy pet parents with local, vetted professional dog walkers. Streamlines search, GPS tracking, and scheduling through a minimal and friendly interface.</p>
+                            <ul class="csx-card__chips" aria-label="Discipline and sector"><li>UI/UX Design</li><li>Pet Care</li><li>Mobile App</li></ul>
+
+                            <div class="csx-card__bottom">
+                                <div class="csx-card__aside">
+                                    <p class="csx-card__label">What I designed</p>
+                                    <ul class="csx-card__facts">
+                                        <li>Search for vetted local walkers</li>
+                                        <li>Live GPS walk tracking</li>
+                                        <li>Booking and scheduling</li>
+                                    </ul>
+                                    <div class="csx-card__actions">
+                                        <a class="csx-pill" href="https://www.figma.com/design/Xyr4BNlwpRzdFMrOox5N5F/WoofyCare--Dog-Walking-Application?node-id=0-1&amp;t=UHCXCH1fO7vffMW3-1" target="_blank"
+                                            aria-label="View Case Study: WoofyCare">
+                                            <span class="csx-pill__label">View Case Study</span>
+                                            <span class="csx-pill__circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="13 6 19 12 13 18"></polyline></svg></span>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <div class="csx-card__gallery">
+                                    <div class="csx-card__strip">
+                                        <span class="csx-tile"><img width="1400" height="933" decoding="async" src="img5.webp" alt="WoofyCare app screens" loading="lazy"></span>
+                                        <span class="csx-tile"><img width="1400" height="933" decoding="async" src="img5.webp" alt="" loading="lazy" style="--z: 2; object-position: 50% 46%"></span>
+                                        <span class="csx-tile csx-tile--brand">
+                                            <span class="csx-tile__kicker">WoofyCare</span>
+                                            <span class="csx-tile__head">Search. Track. Schedule.</span>
+                                            <span class="csx-tile__text">Vetted walkers, live GPS and easy booking</span>
+                                        </span>
+                                        <span class="csx-tile csx-tile--stat">
+                                            <span class="csx-tile__kicker">WoofyCare</span>
+                                            <span class="csx-tile__num">24+</span>
+                                            <span class="csx-tile__text">Screens designed in 12 weeks</span>
+                                        </span>
+                                        <span class="csx-tile csx-tile--kit">
+                                            <span class="csx-tile__kicker">WoofyCare UI kit</span>
+                                            <span class="csx-tile__aa">Aa</span>
+                                            <span class="csx-tile__swatches"><i></i><i></i><i></i><i></i></span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 05 Mortgage Assist Pro -->
+                    <article class="csx-card"
+                        style="--i: 4; --card: #7856ff; --card-deep: #140b3a; --card-tint: #ccbfff; --card-bg: url('Case study Images/mortgage-assist-pro/case-mortgageai-bg.webp')"
+                        aria-label="5 of 5: Mortgage Assist Pro">
+                        <div class="csx-card__inner">
+                            <div class="csx-card__top">
+                                <h3 class="csx-card__title">Mortgage Assist Pro. <span>AI Platform for UK Mortgage Brokers.</span></h3>
+                                <span class="csx-card__logo csx-card__logo--img" aria-hidden="true"><img decoding="async" loading="lazy" src="Case study Images/mortgage-assist-pro/mortgage-assist-pro.svg" alt=""></span>
+                            </div>
+                            <p class="csx-card__desc">A document processing AI pipeline built with AWS Textract and Claude checks payslips and bank statements, flags mismatches and fills case data with RAG, so brokers review instead of retyping.</p>
+                            <ul class="csx-card__chips" aria-label="Discipline and sector"><li>AI Development</li><li>Fintech</li><li>RAG</li></ul>
+
+                            <div class="csx-card__bottom">
+                                <div class="csx-card__aside">
+                                    <p class="csx-card__label">What we built</p>
+                                    <ul class="csx-card__facts">
+                                        <li>AWS Textract + Claude pipeline</li>
+                                        <li>Payslip and statement checks</li>
+                                        <li>RAG case-data filling</li>
+                                    </ul>
+                                    <div class="csx-card__actions">
+                                        <a class="csx-pill" href="https://iammradarsh.github.io/Hackerkernel/case-study.html" target="_blank"
+                                            aria-label="View Case Study: Mortgage Assist Pro">
+                                            <span class="csx-pill__label">View Case Study</span>
+                                            <span class="csx-pill__circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="13 6 19 12 13 18"></polyline></svg></span>
+                                        </a>
+                                        <a class="csx-card__watch" href="https://www.youtube.com/watch?v=djdyhiros3k" target="_blank" aria-label="Watch Client Review: Mortgage Assist Pro"><span class="csx-card__watch-ico" aria-hidden="true"></span>Watch Client Review</a>
+                                    </div>
+                                </div>
+
+                                <div class="csx-card__gallery">
+                                    <div class="csx-card__strip">
+                                        <span class="csx-tile"><img width="480" height="480" decoding="async" src="Case study Images/mortgage-assist-pro/mortgageai-1.webp" alt="Cases overview dashboard with recent and queued cases" loading="lazy"></span>
+                                        <span class="csx-tile"><img width="480" height="480" decoding="async" src="Case study Images/mortgage-assist-pro/mortgageai-2.webp" alt="Payslip upload grid and matched net pay panel" loading="lazy"></span>
+                                        <span class="csx-tile"><img width="480" height="480" decoding="async" src="Case study Images/mortgage-assist-pro/mortgageai-3.webp" alt="Application score: 83% safe, 17% fraud detection" loading="lazy"></span>
+                                        <span class="csx-tile"><img width="480" height="480" decoding="async" src="Case study Images/mortgage-assist-pro/mortgageai-4.webp" alt="Two AI services in one pipeline: AWS Textract and Claude" loading="lazy"></span>
+                                        <span class="csx-tile"><img width="480" height="480" decoding="async" src="Case study Images/mortgage-assist-pro/mortgageai-5.webp" alt="Mortgage Assist Pro UI kit" loading="lazy"></span>
+                                        <span class="csx-tile"><img width="480" height="480" decoding="async" src="Case study Images/mortgage-assist-pro/mortgageai-6.webp" alt="Case progress from document upload to approval" loading="lazy"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+
+                <div class="csx-foot">
+                    <a class="csx-pill csx-pill--dark" href="case-studies.html">
+                        <span class="csx-pill__label">View All Case Studies</span>
+                        <span class="csx-pill__circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="13 6 19 12 13 18"></polyline></svg></span>
+                    </a>
+                </div>
+            </section>
+
             <div id="work">
                 <div class="workrow">
                     <h1>Feat It<span class="font">e</span>ms <div class="small">(007)</div>
@@ -264,8 +553,8 @@
                                     href="https://iammradarsh.github.io/Jdesign-main/">Live Project <i
                                         class="ri-external-link-line"></i></a>
                             </div>
-                            <img data-color="edd5d5" data-index="0" data-scroll data-scroll-speed="-1.6"
-                                src="./projects/jdesign.png" alt="">
+                            <img width="1146" height="1372" decoding="async" loading="lazy" data-color="edd5d5" data-index="0" data-scroll data-scroll-speed="-1.6"
+                                src="./projects/jdesign.webp" alt="">
                         </div>
 
 
@@ -279,8 +568,8 @@
                                     href="https://iammradarsh.github.io/Farm.Rent/">Live Project <i
                                         class="ri-external-link-line"></i></a>
                             </div>
-                            <img data-color="94e0c8" data-index="1" data-scroll data-scroll-speed="-1.2"
-                                src="./projects/farm.png" alt="">
+                            <img width="1146" height="1372" decoding="async" loading="lazy" data-color="94e0c8" data-index="1" data-scroll data-scroll-speed="-1.2"
+                                src="./projects/farm.webp" alt="">
                         </div>
 
                     </div>
@@ -292,8 +581,8 @@
                                 <a class="link_button" target="_blank" href="https://alooka.onrender.com">Live
                                     Project<i class="ri-external-link-line"></i></a>
                             </div>
-                            <img data-color="79d1d0" data-index="2" data-scroll data-scroll-speed="-1.6"
-                                src="./projects/job.png" alt="">
+                            <img width="1146" height="1372" decoding="async" loading="lazy" data-color="79d1d0" data-index="2" data-scroll data-scroll-speed="-1.6"
+                                src="./projects/job.webp" alt="">
                         </div>
 
                         <div class="cnt cnt2">
@@ -304,8 +593,8 @@
                                     href="https://github.com/AdarshGachha/React-portfolio-Anim">Visit Git Repo<i
                                         class="ri-external-link-line"></i></a>
                             </div>
-                            <img data-color="b2b2b2" data-index="3" data-scroll data-scroll-speed="-1.2"
-                                src="./projects/framer.png" alt="">
+                            <img width="1146" height="1372" decoding="async" loading="lazy" data-color="b2b2b2" data-index="3" data-scroll data-scroll-speed="-1.2"
+                                src="./projects/framer.webp" alt="">
                         </div>
 
                     </div>
@@ -322,7 +611,7 @@
                         </div>
                     </div>
                     <div class="circ-element">
-                        <img src="./gif/ezgif.com-video-to-gif.gif" alt="jdesign">
+                        <img data-src="./gif/ezgif.com-video-to-gif.webp" alt="jdesign">
 
                     </div>
 
@@ -335,7 +624,7 @@
                         </div>
                     </div>
                     <div class="circ-element">
-                        <img src="./gif/Farm.rent - Brave 2023-10-02 18-58-34.gif" alt="farm.rent">
+                        <img data-src="./gif/Farm.rent - Brave 2023-10-02 18-58-34.webp" alt="farm.rent">
 
                     </div>
 
@@ -348,7 +637,7 @@
                         </div>
                     </div>
                     <div class="circ-element">
-                        <img src="./gif/Job _ Internship Finder & Creator.gif" alt="Alooka">
+                        <img data-src="./gif/Job _ Internship Finder & Creator.webp" alt="Alooka">
 
                     </div>
 
@@ -361,7 +650,7 @@
                         </div>
                     </div>
                     <div class="circ-element">
-                        <img src="./gif/R9 port.gif" alt="React-Portfolio">
+                        <img data-src="./gif/R9 port.webp" alt="React-Portfolio">
 
                     </div>
 
@@ -379,42 +668,42 @@
                 <a target="_blank" style="cursor: pointer;"
                     href="https://www.figma.com/design/4GOLn03pFINRmiteIADeZi/Rise-pathway?node-id=0-1&t=6y7PmmWknEmADlgu-1"
                     class="slide">
-                    <img src="img1.png" alt="">
-                    <img src="img1.png" alt="">
+                    <img width="1400" height="933" decoding="async" loading="lazy" src="img1.webp" alt="">
+                    <img width="1400" height="933" decoding="async" loading="lazy" src="img1.webp" alt="">
                 </a>
                 <a target="_blank" style="cursor: pointer;"
                     href="https://www.figma.com/design/s6CBG2mFcAhqpPpRuqEXT4/Home-service-app?node-id=171-67&t=PyH1577XVNvv4Vcv-1"
                     class="slide">
-                    <img src="img2.png" alt="">
-                    <img src="img2.png" alt="">
+                    <img width="1400" height="788" decoding="async" loading="lazy" src="img2.webp" alt="">
+                    <img width="1400" height="788" decoding="async" loading="lazy" src="img2.webp" alt="">
                 </a>
                 <a target="_blank" style="cursor: pointer;"
                     href="https://www.figma.com/design/JdNk77q07V5W3XXWqKHzgm/Motorcar-Web-UI?node-id=0-1&t=KxpUNRWe0TFztTwr-1"
                     class="slide">
-                    <img src="img3.png" alt="">
-                    <img src="img3.png" alt="">
+                    <img width="1400" height="752" decoding="async" loading="lazy" src="img3.webp" alt="">
+                    <img width="1400" height="752" decoding="async" loading="lazy" src="img3.webp" alt="">
                 </a>
                 <div class="slide">
-                    <img src="img4.png" alt="">
-                    <img src="img4.png" alt="">
+                    <img width="1400" height="1050" decoding="async" loading="lazy" src="img4.webp" alt="">
+                    <img width="1400" height="1050" decoding="async" loading="lazy" src="img4.webp" alt="">
                 </div>
                 <a target="_blank" style="cursor: pointer;"
                     href="https://www.figma.com/design/Xyr4BNlwpRzdFMrOox5N5F/WoofyCare--Dog-Walking-Application?node-id=0-1&t=UHCXCH1fO7vffMW3-1"
                     class="slide">
-                    <img src="img5.png" alt="">
-                    <img src="img5.png" alt="">
+                    <img width="1400" height="933" decoding="async" loading="lazy" src="img5.webp" alt="">
+                    <img width="1400" height="933" decoding="async" loading="lazy" src="img5.webp" alt="">
                 </a>
                 <a target="_blank" style="cursor: pointer;"
                     href="https://www.figma.com/design/cpiG1P8RxHIs7H17aubjYX/GTA-6-ESA-Market-Place?node-id=180-8&t=DGQKYnB3rZRFcUJy-1"
                     class="slide">
-                    <img src="img6.png" alt="">
-                    <img src="img6.png" alt="">
+                    <img width="1400" height="746" decoding="async" loading="lazy" src="img6.webp" alt="">
+                    <img width="1400" height="746" decoding="async" loading="lazy" src="img6.webp" alt="">
                 </a>
                 <a target="_blank" style="cursor: pointer;"
                     href="https://www.figma.com/design/XP0Oz32hR0hkFo7Lum41Y2/Diamond-Charts--Baseball-Mobile-App?node-id=0-1&t=9p87aLJM25k9isS7-1"
                     class="slide">
-                    <img src="baseball2.png" alt="baseball">
-                    <img src="baseball2.png" alt="baseball">
+                    <img width="1400" height="933" decoding="async" loading="lazy" src="baseball2.webp" alt="baseball">
+                    <img width="1400" height="933" decoding="async" loading="lazy" src="baseball2.webp" alt="baseball">
                 </a>
             </div>
             <!-- <h6>SLIDE <i class="ri-arrow-right-line"></i></h6> -->
@@ -491,141 +780,6 @@
                         <polyline points="12 5 19 12 12 19"></polyline>
                     </svg>
                 </div>
-            </div>
-        </div>
-
-        <!-- ==========================================
-             CASE STUDIES SECTION (OUR WORK STYLE)
-             ========================================== -->
-        <div id="case-studies-section">
-            <div class="cs-header">
-                <span class="our-work-tag">#OurWork</span>
-                <h1 class="cs-title">Case <span class="cs-title-green">Studi<span class="font">e</span>s</span></h1>
-                <p class="cs-subtitle">
-                    <br>
-                    <br>
-                </p>
-            </div>
-
-            <!-- Featured Case Study Card -->
-            <div class="cs-featured-card">
-                <div class="cs-featured-left">
-                    <div class="cs-featured-img-box">
-                        <img src="PrivateJet.png" alt="Private Jet Booking App" class="cs-featured-img">
-                    </div>
-                    <div class="cs-featured-bottom">
-                        <div class="cs-featured-tags">
-                            <span class="cs-tag">UI/UX Design</span>
-                            <span class="cs-tag">App Design</span>
-                            <span class="cs-tag">Wireframe</span>
-                        </div>
-                        <span class="cs-designer-label">Designer: Adarsh</span>
-                    </div>
-                </div>
-                <div class="cs-featured-right">
-                    <div class="cs-featured-info">
-                        <div class="cs-featured-header-block">
-                            <h3>Private Jet</h3>
-                            <h4><span class="mood-highlight">Private Jet</span> App Builder</h4>
-                        </div>
-                        <p>A comprehensive IoT platform designed to monitor,
-                            configure, and manage aircraft systems in real-time,
-                            enabling aviation operators to manage their fleet more
-                            efficiently and safely.</p>
-                        <a href="https://www.figma.com/design/X5AEjxyUJMuYZGTUA0ZDNg/Private-Jet-Case-Study?node-id=2166-47&t=negKCMyLnC4hGyIs-1"
-                            target="_blank" class="cs-view-btn">
-                            <span>View</span>
-                            <div class="cs-btn-arrow">&rarr;</div>
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Grid of 3 Case Studies -->
-            <div class="cs-grid">
-                <!-- Case 1 -->
-                <div class="cs-card">
-                    <div class="cs-card-header">
-                        <i class="ri-book-open-fill cs-card-icon"></i>
-                        <span class="cs-card-title-text">RISE PATHWAY</span>
-                    </div>
-                    <div class="cs-card-image-box">
-                        <img src="img1.png" alt="Rise Pathway App Mockup">
-                    </div>
-                    <div class="cs-card-bottom">
-                        <div class="cs-card-tags">
-                            <span class="cs-tag">30+ Screens</span>
-                            <span class="cs-tag">15 Weeks</span>
-                            <span class="cs-tag">Adarsh G</span>
-                        </div>
-                    </div>
-                    <a href="case-studies.html" class="cs-card-corner-arrow">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <line x1="7" y1="17" x2="17" y2="7"></line>
-                            <polyline points="7 7 17 7 17 17"></polyline>
-                        </svg>
-                    </a>
-                </div>
-
-                <!-- Case 2 -->
-                <div class="cs-card">
-                    <div class="cs-card-header">
-                        <i class="ri-book-open-fill cs-card-icon"></i>
-                        <span class="cs-card-title-text">WOOFYCARE</span>
-                    </div>
-                    <div class="cs-card-image-box">
-                        <img src="img5.png" alt="WoofyCare App Mockup">
-                    </div>
-                    <div class="cs-card-bottom">
-                        <div class="cs-card-tags">
-                            <span class="cs-tag">24+ Screens</span>
-                            <span class="cs-tag">12 Weeks</span>
-                            <span class="cs-tag">Adarsh G</span>
-                        </div>
-                    </div>
-                    <a href="case-studies.html" class="cs-card-corner-arrow">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <line x1="7" y1="17" x2="17" y2="7"></line>
-                            <polyline points="7 7 17 7 17 17"></polyline>
-                        </svg>
-                    </a>
-                </div>
-
-                <!-- Case 3 -->
-                <div class="cs-card">
-                    <div class="cs-card-header">
-                        <i class="ri-book-open-fill cs-card-icon"></i>
-                        <span class="cs-card-title-text">Health Care UI</span>
-                    </div>
-                    <div class="cs-card-image-box">
-                        <img src="img3.png" alt="Health Care UI">
-                    </div>
-                    <div class="cs-card-bottom">
-                        <div class="cs-card-tags">
-                            <span class="cs-tag">36+ Screens</span>
-                            <span class="cs-tag">10 Weeks</span>
-                            <span class="cs-tag">Adarsh G</span>
-                        </div>
-                    </div>
-                    <a href="case-studies.html" class="cs-card-corner-arrow">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <line x1="7" y1="17" x2="17" y2="7"></line>
-                            <polyline points="7 7 17 7 17 17"></polyline>
-                        </svg>
-                    </a>
-                </div>
-            </div>
-
-            <!-- View All Trigger Button -->
-            <div class="cs-more-wrapper">
-                <a href="case-studies.html" class="cs-all-btn">
-                    <span>View All Case Studies</span>
-                    <svg class="cs-btn-arrow-right" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="5" y1="12" x2="19" y2="12"></line>
-                        <polyline points="12 5 19 12 12 19"></polyline>
-                    </svg>
-                </a>
             </div>
         </div>
 
