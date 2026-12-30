@@ -10,9 +10,13 @@
 
   function setDrawer(open) {
     if (!toggle) return;
+    toggle.classList.toggle("is-open", open);
+    drawer.classList.toggle("is-open", open);
+    overlay.classList.toggle("is-open", open);
+    document.body.classList.toggle("drawer-open", open);
     toggle.setAttribute("aria-expanded", String(open));
     drawer.setAttribute("aria-hidden", String(!open));
-    overlay.style.display = open ? "block" : "none";
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
   }
 
   if (toggle && drawer && overlay) {

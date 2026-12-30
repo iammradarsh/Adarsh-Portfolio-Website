@@ -27,203 +27,6 @@
             min-height: 100vh;
         }
 
-        /* Nav styles from home page */
-        #nav {
-            display: flex;
-            gap: 40px;
-            padding: 20px 0;
-            position: sticky;
-            top: 0;
-            background-color: rgba(252, 250, 248, 0.95);
-            backdrop-filter: blur(10px);
-            z-index: 100;
-            padding-left: 8vw;
-            padding-right: 8vw;
-            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-        }
-
-        #nav a {
-            text-decoration: none;
-            color: #111111;
-            font-family: 'gilroy', sans-serif;
-            font-weight: 700;
-            font-size: 16px;
-            position: relative;
-            transition: color 0.3s ease;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        #nav a:hover {
-            color: #16cf94;
-        }
-
-        #nav a:hover .line {
-            width: 100%;
-            background-color: #16cf94;
-        }
-
-        .line {
-            position: absolute;
-            height: 3px;
-            background-color: #111111;
-            transition: width 0.3s ease;
-            bottom: -5px;
-        }
-
-        #line1 {
-            width: 0%;
-        }
-
-        #line2 {
-            width: 0%;
-        }
-
-        /* Mobile nav toggle */
-        #mobile-nav-toggle {
-            display: none;
-            flex-direction: column;
-            gap: 6px;
-            background: none;
-            border: none;
-            cursor: pointer;
-            z-index: 101;
-            position: fixed;
-            top: 20px;
-            right: 20px;
-        }
-
-        #mobile-nav-toggle span {
-            width: 25px;
-            height: 3px;
-            background-color: #111111;
-            border-radius: 2px;
-            transition: all 0.3s ease;
-        }
-
-        #mobile-nav-toggle[aria-expanded="true"] span:nth-child(1) {
-            transform: rotate(45deg) translate(8px, 8px);
-        }
-
-        #mobile-nav-toggle[aria-expanded="true"] span:nth-child(2) {
-            opacity: 0;
-        }
-
-        #mobile-nav-toggle[aria-expanded="true"] span:nth-child(3) {
-            transform: rotate(-45deg) translate(8px, -8px);
-        }
-
-        #drawer-overlay {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0, 0, 0, 0.5);
-            z-index: 99;
-        }
-
-        #mobile-drawer {
-            display: none;
-            position: fixed;
-            top: 0;
-            right: 0;
-            width: 280px;
-            height: 100vh;
-            background: #fcfaf8;
-            padding: 80px 20px 40px;
-            overflow-y: auto;
-            z-index: 100;
-            flex-direction: column;
-            gap: 30px;
-        }
-
-        .drawer-label {
-            font-weight: 700;
-            font-size: 12px;
-            color: #666666;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .drawer-links {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-
-        .drawer-links a {
-            text-decoration: none;
-            color: #111111;
-            font-weight: 600;
-            font-size: 16px;
-            transition: color 0.2s;
-        }
-
-        .drawer-links a:hover {
-            color: #16cf94;
-        }
-
-        .drawer-foot {
-            margin-top: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-
-        .drawer-status {
-            font-size: 12px;
-            font-weight: 600;
-            color: #666666;
-            line-height: 1.6;
-        }
-
-        .drawer-socials {
-            display: flex;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-
-        .drawer-socials a {
-            font-size: 13px;
-            font-weight: 600;
-            color: #111111;
-        }
-
-        .drawer-contact-btn {
-            background-color: #111111;
-            color: white;
-            padding: 12px 20px;
-            border-radius: 8px;
-            text-align: center;
-            font-weight: 600;
-            transition: background-color 0.2s;
-        }
-
-        .drawer-contact-btn:hover {
-            background-color: #16cf94;
-        }
-
-        @media screen and (max-width: 768px) {
-            #mobile-nav-toggle {
-                display: flex;
-            }
-
-            #nav {
-                display: none;
-            }
-
-            #mobile-drawer[aria-hidden="false"] {
-                display: flex;
-            }
-
-            #drawer-overlay[style*="display: block"] {
-                display: block !important;
-            }
-        }
-
         /* Hero section layout */
         .cs-hero {
             display: flex;
@@ -728,13 +531,13 @@
         <aside id="mobile-drawer" aria-hidden="true">
             <span class="drawer-label">Menu</span>
             <nav class="drawer-links">
-                <a href="index.html">Home</a>
-                <a href="index.html#work">Feat Items</a>
-                <a href="index.html#page2">UX Projects</a>
-                <a href="index.html#journey">My Journey</a>
-                <a href="index.html#case-studies-section">Case Studies</a>
-                <a href="./Resume/Adarsh_Gachha_Resume.pdf" download="Adarsh_Gachha_Resume">Resume</a>
-            </nav>
+                    <a href="index.html">Home</a>
+                    <a href="index.html#case-studies-section">Case Studies</a>
+                    <a href="index.html#work">Feat Items</a>
+                    <a href="index.html#page2">UX Projects</a>
+                    <a href="index.html#journey">My Journey</a>
+                    <a href="./Resume/Adarsh_Gachha_Resume.pdf" download="Adarsh_Gachha_Resume">Resume</a>
+                </nav>
             <div class="drawer-foot">
                 <span class="drawer-status">CURRENTLY AVAILABLE FOR<br>FREELANCE WORLDWIDE</span>
                 <div class="drawer-socials">
@@ -749,24 +552,25 @@
         </aside>
 
         <div id="nav">
-            <a href="index.html">
-                Adarsh Gachha
-                <span id="line1" class="line"></span>
-                <span id="line2" class="line"></span>
-            </a>
-            <a href="./Resume/Adarsh_Gachha_Resume.pdf" download="Adarsh_Gachha_Resume">Download Resume
-                <span id="line1" class="line"></span>
-                <span id="line2" class="line"></span>
-            </a>
-            <a href="https://www.behance.net/iammradarsh" target="_blank">Socials - My Behance
-                <span id="line1" class="line"></span>
-                <span id="line2" class="line"></span>
-            </a>
-            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=adarshgachha@gmail.com" target="_blank">Contact
-                <span id="line1" class="line"></span>
-                <span id="line2" class="line"></span>
-            </a>
-        </div>
+                <a href="index.html">
+                    Adarsh Gachha
+                    <span id="line1" class="line"></span>
+                    <span id="line2" class="line"></span>
+
+                </a>
+                <a href="./Resume/Adarsh_Gachha_Resume.pdf" download="Adarsh_Gachha_Resume">Download Resume
+                    <span id="line1" class="line"></span>
+                    <span id="line2" class="line"></span>
+                </a>
+                <a href="https://www.behance.net/iammradarsh" target="_blank">Socials - My Behance
+                    <span id="line1" class="line"></span>
+                    <span id="line2" class="line"></span>
+                </a>
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=adarshgachha@gmail.com" target="_blank">Contact
+                    <span id="line1" class="line"></span>
+                    <span id="line2" class="line"></span>
+                </a>
+            </div>
 
         <!-- Hero Section -->
         <section class="cs-hero">
@@ -965,8 +769,7 @@ Guest & Member Access
             </a>
 
             <!-- Case Study 6 -->
-            <a href="https://www.figma.com/design/cpiG1P8RxHIs7H17aubjYX/GTA-6-ESA-Market-Place?node-id=180-8&t=DGQKYnB3rZRFcUJy-1"
-                target="_blank" class="cs-page-card" data-categories="web saas ecommerce">
+            <a href="case-study-gta6-esa-marketplace.html" class="cs-page-card" data-categories="web saas ecommerce">
                 <div class="cs-page-card-img">
                     <img width="1400" height="746" decoding="async" loading="lazy" src="img6.webp" alt="GTA 6 ESA Marketplace">
                 </div>
@@ -983,8 +786,7 @@ Guest & Member Access
             </a>
 
             <!-- Case Study 7 -->
-            <a href="https://www.figma.com/design/XP0Oz32hR0hkFo7Lum41Y2/Diamond-Charts--Baseball-Mobile-App?node-id=0-1&t=9p87aLJM25k9isS7-1"
-                target="_blank" class="cs-page-card" data-categories="mobile">
+            <a href="case-study-diamond-charts.html" class="cs-page-card" data-categories="mobile">
                 <div class="cs-page-card-img">
                     <img width="1400" height="1050" decoding="async" loading="lazy" src="baseball.webp" alt="Baseball scoring app">
                 </div>
@@ -1000,10 +802,9 @@ Guest & Member Access
             </a>
 
             <!-- Case Study 8 -->
-            <a href="https://www.figma.com/design/JdNk77q07V5W3XXWqKHzgm/Motorcar-Web-UI?node-id=0-1&t=krVSVqdWvjYpDyRU-1"
-                target="_blank" class="cs-page-card" data-categories="mobile web">
+            <a href="case-study-motorcar.html" class="cs-page-card" data-categories="mobile web">
                 <div class="cs-page-card-img">
-                    <img width="1400" height="933" decoding="async" loading="lazy" src="MotorCar.webp" alt="Baseball scoring app">
+                    <img width="1400" height="933" decoding="async" loading="lazy" src="MotorCar.webp" alt="MotorCar UAE web and mobile screens">
                 </div>
                 <div class="cs-page-card-content">
                     <h3>MotorCar App UAE | MotorCarApp | MotorCar UAE</h3>
@@ -1182,37 +983,24 @@ Guest & Member Access
 
     <!-- Scripts for dynamic filtering and animations -->
     <script>
-        // Mobile Menu Toggle
+        // Mobile menu, same behaviour as the home page
         const mobileNavToggle = document.getElementById('mobile-nav-toggle');
         const mobileDrawer = document.getElementById('mobile-drawer');
         const drawerOverlay = document.getElementById('drawer-overlay');
-        const drawerLinks = document.querySelectorAll('.drawer-links a');
 
-        function toggleDrawer() {
-            const isOpen = mobileNavToggle.getAttribute('aria-expanded') === 'true';
-            mobileNavToggle.setAttribute('aria-expanded', !isOpen);
-            mobileDrawer.setAttribute('aria-hidden', isOpen);
-
-            if (!isOpen) {
-                mobileDrawer.style.display = 'flex';
-                drawerOverlay.style.display = 'block';
-            } else {
-                mobileDrawer.style.display = 'none';
-                drawerOverlay.style.display = 'none';
-            }
+        function setDrawer(open) {
+            mobileNavToggle.classList.toggle('is-open', open);
+            mobileDrawer.classList.toggle('is-open', open);
+            drawerOverlay.classList.toggle('is-open', open);
+            document.body.classList.toggle('drawer-open', open);
+            mobileNavToggle.setAttribute('aria-expanded', String(open));
+            mobileDrawer.setAttribute('aria-hidden', String(!open));
+            mobileNavToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
         }
 
-        mobileNavToggle.addEventListener('click', toggleDrawer);
-        drawerOverlay.addEventListener('click', toggleDrawer);
-
-        drawerLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                mobileNavToggle.setAttribute('aria-expanded', 'false');
-                mobileDrawer.setAttribute('aria-hidden', 'true');
-                mobileDrawer.style.display = 'none';
-                drawerOverlay.style.display = 'none';
-            });
-        });
+        mobileNavToggle.addEventListener('click', () => setDrawer(!mobileDrawer.classList.contains('is-open')));
+        drawerOverlay.addEventListener('click', () => setDrawer(false));
+        document.querySelectorAll('.drawer-links a').forEach(link => link.addEventListener('click', () => setDrawer(false)));
 
         // Tab Filtering Logic
         document.addEventListener('DOMContentLoaded', () => {

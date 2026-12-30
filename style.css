@@ -109,7 +109,7 @@ body {
   background-color: #fcfaf8;
 }
 
-#home #nav {
+#nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2294,17 +2294,17 @@ html.has-scroll-smooth .csx-card {
   }
 
   /* ---------- Nav + hamburger drawer ---------- */
-  #home #nav {
+  #nav {
     height: 72px;
     padding: 0 6vw;
     justify-content: flex-start;
   }
 
-  #home #nav a:not(:first-child) {
+  #nav a:not(:first-child) {
     display: none;
   }
 
-  #home #nav a:first-child {
+  #nav a:first-child {
     font-size: 12px;
     letter-spacing: 0.5px;
   }
