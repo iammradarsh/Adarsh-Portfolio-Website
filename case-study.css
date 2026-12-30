@@ -42,6 +42,14 @@ body.cd {
   color: inherit;
 }
 
+/* style.css gives body a fixed 100% height, which would end the sticky
+   nav after one screen; on phones the body is the scroller and keeps it */
+@media screen and (min-width: 769px) {
+  body.cd {
+    height: auto;
+  }
+}
+
 /* ---------- breadcrumb ---------- */
 .cd-crumb {
   display: flex;

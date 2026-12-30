@@ -9,9 +9,17 @@ function locoIntialize() {
   });
 
   // Update cursor position and trigger ScrollTrigger update on scroll
+  // The nav is fixed, but smooth scroll moves all of #main with a transform,
+  // so the nav is moved back down by the same amount to stay at the top.
+  const nav = document.querySelector("#home #nav");
   scrollInstance.on("scroll", (args) => {
     const scrollY = args.scroll.y;
     updateCursorPosition(scrollY);
+    if (nav) {
+      nav.style.transform = document.documentElement.classList.contains("has-scroll-smooth")
+        ? "translate3d(0," + scrollY + "px,0)"
+        : "";
+    }
   });
 
   scrollInstance.on("scroll", ScrollTrigger.update);

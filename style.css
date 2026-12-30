@@ -117,6 +117,22 @@ body {
   height: 100px;
   /* background-color: red; */
   padding: 0 5vw;
+  position: sticky;
+  top: 0;
+  z-index: 9000;
+  background-color: #fcfaf8;
+}
+
+/* On the home page the nav sits inside #home, whose height would end a
+   sticky run early, so there it is fixed and #home keeps its space. Under
+   Locomotive's smooth scroll script.js moves it along with #main. */
+#home {
+  padding-top: 100px;
+}
+
+#home #nav {
+  position: fixed;
+  left: 0;
 }
 
 #nav a {
@@ -2294,6 +2310,15 @@ html.has-scroll-smooth .csx-card {
   }
 
   /* ---------- Nav + hamburger drawer ---------- */
+  html,
+  body {
+    scroll-padding-top: 72px;
+  }
+
+  #home {
+    padding-top: 72px;
+  }
+
   #nav {
     height: 72px;
     padding: 0 6vw;
